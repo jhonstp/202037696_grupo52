@@ -19,11 +19,13 @@ def menu():
         print("1. Consulta SMD630")
         print("2. Escenario 1 (Tarea 3)")
         print("3. Escenario 2 (Tarea 2)")
-        print("4. Inicialización de variables")
-        print("5. Salir")
+        print("4. Escenario 3 (Tarea 2)")
+        print("5. Escenario 3 (Tarea 3)")
+        print("6. Inicialización de variables")
+        print("7. Salir")
         print("==========================================")
 
-        opcion = input("Selecciona una opción (1-5): ")
+        opcion = input("Selecciona una opción (1-7): ")
 
         if opcion == "1":
             ejecutar_script("consulta_smd630.py")
@@ -32,8 +34,12 @@ def menu():
         elif opcion == "3":
             ejecutar_script("escenario_2_tarea_2.py")
         elif opcion == "4":
-            ejecutar_script("inicialización_variables.py")
+            ejecutar_script("escenario_3_tarea_2.py")
         elif opcion == "5":
+            ejecutar_script("escenario_3_tarea_3.py")
+        elif opcion == "6":
+            ejecutar_script("inicialización_variables.py")
+        elif opcion == "7":
             print("Saliendo del sistema...")
             break
         else:
