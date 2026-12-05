@@ -2,8 +2,12 @@ import os
 import subprocess
 import sys
 
+# Constantes del sistema
+SEPARADOR = "=" * 42
+
 
 def ejecutar_script(nombre_archivo):
+    """Ejecuta el archivo Python seleccionado si existe."""
     if os.path.exists(nombre_archivo):
         print(f"\n--- Ejecutando {nombre_archivo} ---\n")
         subprocess.run([sys.executable, nombre_archivo])
@@ -12,10 +16,11 @@ def ejecutar_script(nombre_archivo):
 
 
 def menu():
+    """Muestra el menú principal del sistema integrado."""
     while True:
-        print("\n==========================================")
+        print("\n" + SEPARADOR)
         print("   SISTEMA INTEGRADO - GRUPO 52")
-        print("==========================================")
+        print(SEPARADOR)
         print("1. Consulta SMD630")
         print("2. Escenario 1 (Tarea 3)")
         print("3. Escenario 2 (Tarea 2)")
@@ -23,7 +28,7 @@ def menu():
         print("5. Escenario 3 (Tarea 3)")
         print("6. Inicialización de variables")
         print("7. Salir")
-        print("==========================================")
+        print(SEPARADOR)
 
         opcion = input("Selecciona una opción (1-7): ")
 
