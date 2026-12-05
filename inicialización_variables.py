@@ -15,12 +15,12 @@ TEMP_MAXIMA = 121
 
 # Limitar el número de ciclos para evitar un bucle infinito
 while sistema_activo and ciclos < MAX_CICLOS:
-    ciclos += 1    
-    
+    ciclos += 1
+
     # Simulación de falla térmica externa para probar la parada de emergencia
     if ciclos == MAX_CICLOS:
         temperatura = 132
-        
+
     # Control de temperatura
     if temperatura > TEMP_EMERGENCIA:
         print(f"[{temperatura:.1f}°C] ALERTA CRÍTICA: Parada de emergencia")
@@ -38,4 +38,4 @@ while sistema_activo and ciclos < MAX_CICLOS:
         temperatura += 1
     else:  # temperatura > TEMP_MAXIMA y no está en modo enfriando
         print(f"[{temperatura:.1f}°C] Estado: Enfriamiento activo")
-        enfriando = True 
+        enfriando = True

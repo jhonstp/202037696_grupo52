@@ -33,10 +33,10 @@ while consultas <= MAX_CONSULTAS:
 
     # Buscar primero por dirección y después por nombre
     direccion = (
-        usuario if usuario in mapa_bme680 
+        usuario if usuario in mapa_bme680
         else nombres_registros.get(usuario)
     )
-    
+
     # Recuperar el registro mediante el método seguro .get()
     registro = mapa_bme680.get(direccion)
 
@@ -56,8 +56,8 @@ while consultas <= MAX_CONSULTAS:
             "\nConsulta incorrecta: registro no encontrado, "
             "por favor vuelva a intentarlo"
         )
-    
+
 print(
-    "\nHas superado el número máximo de consultas permitidas " 
+    "\nHas superado el número máximo de consultas permitidas "
     "o has finalizado la consulta"
 )

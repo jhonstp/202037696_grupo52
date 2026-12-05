@@ -28,5 +28,5 @@ while monitoreo:
     else:
         print("Control: Bomba apagada - Tanque lleno")
         nivel -= DECREMENTO_NIVEL
-        
+
     time.sleep(INTERVALO_MONITOREO)

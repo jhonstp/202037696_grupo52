@@ -26,19 +26,19 @@ intentos = 0
 
 while intentos < MAX_INTENTOS:
     consulta = input("Ingrese el registro a buscar (ej. 0x01 o 'salir'): ")
-    
+
     if consulta.lower() == "salir":
         break
-        
+
     resultado = modbus_tuf.get(consulta)
-    
+
     if resultado:
         print("Resultado:", resultado)
         intentos = 0
     else:
         intentos += 1
         print(
-            f"Registro no encontrado. " 
+            f"Registro no encontrado. "
             f"Intento {intentos} de {MAX_INTENTOS}"
         )
 
