@@ -30,11 +30,10 @@ nombres = {
 }
 
 # Control numerico de busquedas
-max_intentos = 3
+MAX_INTENTOS = 3
 intentos = 0
 
-while intentos < max_intentos:
-
+while intentos < MAX_INTENTOS:
     consulta = input(
         "\nIngrese direccion hexadecimal "
         "o nombre del registro: "
@@ -49,20 +48,16 @@ while intentos < max_intentos:
     if registro is not None:
         print("\n--- REGISTRO ENCONTRADO ---")
         print("Direccion:", direccion)
-        print("Identificador:",
-              registro.get("phase"))
-        print("Formato de datos:",
-              registro.get("data_format"))
-        print("Limite de alarma:",
-              registro.get("alarm_threshold"))
+        print("Identificador:", registro.get("phase"))
+        print("Formato de datos:", registro.get("data_format"))
+        print("Limite de alarma:", registro.get("alarm_threshold"))
         break
-
     else:
         intentos += 1
         print("\nRegistro no encontrado.")
         print("Intentos restantes:",
-              max_intentos - intentos)
+              MAX_INTENTOS - intentos)
 
-if intentos == max_intentos:
+if intentos == MAX_INTENTOS:
     print("\nLimite de intentos alcanzado.")
     print("Consulta finalizada.")

@@ -1,31 +1,41 @@
-#Frederick Carrasco
-#Curso 202037696_52
+# Frederick Carrasco
+# Curso 202037696_52
 
 # Inicialización de variables
 temperatura = 25.0
 sistema_activo = True
 enfriando = False
 ciclos = 0
-while sistema_activo and ciclos < 100: # Limitar el número de ciclos para evitar un bucle infinito
-    ciclos += 1    
+
+# Constantes del sistema
+MAX_CICLOS = 100
+TEMP_EMERGENCIA = 130
+TEMP_MINIMA = 115
+TEMP_MAXIMA = 121
+
+# Limitar el número de ciclos para evitar un bucle infinito
+while sistema_activo and ciclos < MAX_CICLOS:
+    ciclos += 1
+
     # Simulación de falla térmica externa para probar la parada de emergencia
-    if ciclos == 100:
+    if ciclos == MAX_CICLOS:
         temperatura = 132
+
     # Control de temperatura
-    if temperatura > 130:
+    if temperatura > TEMP_EMERGENCIA:
         print(f"[{temperatura:.1f}°C] ALERTA CRÍTICA: Parada de emergencia")
         sistema_activo = False
     elif enfriando:
         temperatura -= 3
         print(f"[{temperatura:.1f}°C] Enfriando autoclave...")
-        if temperatura <= 115:
+        if temperatura <= TEMP_MINIMA:
             enfriando = False
-    elif temperatura < 115:
+    elif temperatura < TEMP_MINIMA:
         print(f"[{temperatura:.1f}°C] Estado: Calentando autoclave")
         temperatura += 2
-    elif 115 <= temperatura <= 121:
+    elif TEMP_MINIMA <= temperatura <= TEMP_MAXIMA:
         print(f"[{temperatura:.1f}°C] Estado: Fase estable de esterilización")
         temperatura += 1
-    else:  # temperatura > 121 y no está en modo enfriando
-        print(f"[{temperatura:.1f}°C] Estado:enfriamiento activo")
-        enfriando = True 
+    else:  # temperatura > TEMP_MAXIMA y no está en modo enfriando
+        print(f"[{temperatura:.1f}°C] Estado: Enfriamiento activo")
+        enfriando = True

@@ -1,20 +1,32 @@
 # ESCENARIO 3: Sistema de Bombeo Hidroeléctrico (Tarea 2)
 import time
 
+# Constantes del sistema
+NIVEL_FALLA_MINIMO = 0
+NIVEL_FALLA_MAXIMO = 100
+NIVEL_MINIMO = 15
+NIVEL_MAXIMO = 85
+INCREMENTO_BOMBA = 5
+INCREMENTO_NORMAL = 2
+DECREMENTO_NIVEL = 4
+INTERVALO_MONITOREO = 1
+
+# Inicialización de variables
 nivel = 14
 monitoreo = True
 
 while monitoreo:
-    if nivel == 0 or nivel == 100:
+    if nivel == NIVEL_FALLA_MINIMO or nivel == NIVEL_FALLA_MAXIMO:
         print("ERROR: Falla de lectura del sensor")
         monitoreo = False
-    elif nivel < 15:
+    elif nivel < NIVEL_MINIMO:
         print("Control: Bomba encendida - Nivel bajo")
-        nivel += 5
-    elif 15 <= nivel <= 85:
+        nivel += INCREMENTO_BOMBA
+    elif NIVEL_MINIMO <= nivel <= NIVEL_MAXIMO:
         print("Control: Operación hidráulica normal")
-        nivel += 2
+        nivel += INCREMENTO_NORMAL
     else:
         print("Control: Bomba apagada - Tanque lleno")
-        nivel -= 4
-    time.sleep(1)
+        nivel -= DECREMENTO_NIVEL
+
+    time.sleep(INTERVALO_MONITOREO)
